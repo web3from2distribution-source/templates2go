@@ -205,7 +205,54 @@ const TEMPLATES = [
       "The tax check is a rough heuristic (counts TransferFee in 5 recent transaction logs)."
     ]
   },
-  { name: "Template Four", blurb: "Short description of what this app does." },
+  {
+    name: "Event Slicer — 2-in-1",
+    blurb: "Both Event Slicer versions in one package: the free demo (TicketKutter) and the full live version — create events, mint 100 QR tickets, sell through PayPal, and scan tickets at the door. One config file, two modes. All seller keys stripped; the buyer provides their own Firebase and PayPal.",
+    price: "$99 USDC",
+    license: "Commercial",
+    description: "Both Event Slicer versions in one package. A complete event ticketing system: a manager creates an event and mints 100 QR tickets, buyers purchase through PayPal (or instantly, in demo mode), each ticket is a QR code saved on the buyer's device, and a camera scan terminal at the door marks tickets used. Two modes in one config file — live (creating an event charges a $5.00 minting fee through PayPal; ticket sales go to the manager's own PayPal) and demo (events are free to create; tickets are instant with no payment). All seller keys are stripped out: the buyer provides their own Firebase project and PayPal client-id. What it is not: no email is ever sent (the buyer is told the ticket is saved on their device instead); two simultaneous buyers could get the same ticket (the whole ticket list is rewritten on each sale); ticket codes are short random strings, not cryptographic; no security rules and no test suite are included.",
+    includes: [
+      "index.html (202 lines) — login / sign-up, choice menu (demo / live branding).",
+      "create-event.html (215 lines) — create an event, mint 100 tickets; live mode charges the minting fee via PayPal, demo mode is free.",
+      "manager-dashboard.html (158 lines) — manager's events, delete, PayPal client-id setup (Merchant in live mode, Sandbox in demo mode).",
+      "search-events.html (144 lines) — public event list, newest first.",
+      "sales-page.html (164 lines) — buy a ticket; live mode takes PayPal (paid to the manager), demo mode is instant with no payment.",
+      "view-ticket.html (111 lines) — QR ticket, auto-downloads as a PNG.",
+      "scan-terminal.html (284 lines) — camera QR scanner at the door; VALID ENTRY / ALREADY USED / NOT SOLD / INVALID TICKET, with sounds and live counts.",
+      "customers.html (120 lines) — ticket holders per event.",
+      "config.js (47 lines) — the ONLY place settings live: MODE (live/demo), Firebase config, PayPal client-id, minting fee.",
+      "README.md (119 lines) — what it is, the two modes, setup, what the buyer must provide, known defects.",
+      "LICENSE.md — notes the Commercial license.",
+      ".gitignore — standard gitignore."
+    ],
+    setup: [
+      "Open config.js and set MODE to \"live\" or \"demo\".",
+      "Create your own Firebase project. Enable Authentication (Email/Password sign-in) and Firestore. Paste your web app config values into FIREBASE_CONFIG in config.js.",
+      "Write Firestore security rules for the events and customers collections — they are not in the package. Do not go live without them.",
+      "Get your own PayPal client-id (developer.paypal.com) and paste it into PAYPAL_CLIENT_ID in config.js. A live Client ID for live mode, a Sandbox Client ID for demo mode. The minting fee is paid to this account.",
+      "Set MINT_FEE in config.js (default 5.00) — the one-time fee charged when a manager creates an event in live mode. Set it to 0 to make event creation free even in live mode.",
+      "Each event manager saves their own PayPal Client ID in the dashboard (Merchant Client ID in live mode, Sandbox Client ID in demo mode) — ticket sales go to that manager's PayPal, not yours.",
+      "Deploy the 8 HTML pages plus config.js to any static host. There is no back end to run.",
+      "Add a privacy policy and terms — none exist. The privacy policy is required before any Google Play listing.",
+      "If you want a mobile app, wrap the pages (Capacitor or a trusted web activity) — there is no PWA manifest and no native app in the package."
+    ],
+    replaced: [
+      "Firebase config — the buyer provides their own project (FIREBASE_CONFIG in config.js). Both seller projects are gone.",
+      "PayPal client-id — the buyer provides their own (PAYPAL_CLIENT_ID in config.js). The seller's live client-id is not in the package.",
+      "Minting fee — set your own in config.js (MINT_FEE, default 5.00).",
+      "Branding: EVENT SLICER, the Stripe-style purple (#635bff) theme, the EventClick / Event Slicer names.",
+      "The seller's handle and project name anywhere they appear."
+    ],
+    defects: [
+      "Two simultaneous buyers can get the same ticket: the whole 100-ticket list is rewritten on each sale, with no transaction. A proper fix needs Firestore transactions.",
+      "Ticket codes are 6 random characters from Math.random — not cryptographic. Anyone who guesses a valid code gets a ticket that scans as valid until it is used.",
+      "No email is ever sent. The buyer is told the ticket is saved on their device; if they lose the device, the ticket is gone unless they saved the PNG.",
+      "No Firestore security rules in the package — the buyer must write their own before going live.",
+      "No test suite, and no live end-to-end test has been run (syntax checks and a stubbed mode-branch test only).",
+      "The scan terminal reads its event list once at page load, so a ticket sold after the terminal opens is not in its cache until the page is reloaded.",
+      "No privacy policy or terms."
+    ]
+  },
   { name: "Template Five", blurb: "Short description of what this app does." },
   { name: "Template Six", blurb: "Short description of what this app does." },
   { name: "Template Seven", blurb: "Short description of what this app does." },

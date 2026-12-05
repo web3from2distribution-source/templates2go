@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Template Collection: First Batch</title>
+<title>Template Collection: Batch 1</title>
 <style>
   :root { --bg:#fafafa; --fg:#161616; --card:#fff; --line:#dcdcdc; --accent:#0a6cff; --muted:#5c5c5c; }
   @media (prefers-color-scheme: dark) { :root { --bg:#101114; --fg:#f1f1f1; --card:#191b20; --line:#2c2f36; --accent:#6aa9ff; --muted:#a3a7b0; } }
@@ -17,28 +17,194 @@
   .shot img { width:100%; height:100%; object-fit:cover; display:block; }
   .tag { font:600 .8rem ui-monospace,monospace; color:var(--accent); }
   .card h2 { font-size:1.1rem; margin:0; } .card p { margin:0; color:var(--muted); font-size:.95rem; flex:1; }
+  .price { font-weight:700; font-size:1rem; }
+  .price span { color:var(--muted); font-weight:400; font-size:.85rem; }
   .dm { margin-top:8px; padding-top:10px; border-top:1px solid var(--line); font-size:.9rem; }
   .dm b { font-family:ui-monospace,monospace; }
   a { color:var(--accent); } footer { margin-top:30px; color:var(--muted); font-size:.85rem; }
+  .details-btn { margin-top:8px; align-self:flex-start; background:none; border:1px solid var(--accent); color:var(--accent); border-radius:8px; padding:6px 12px; font:600 .85rem system-ui,sans-serif; cursor:pointer; }
+  .details { display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); font-size:.9rem; }
+  .details.open { display:block; }
+  .details h3 { font-size:.95rem; margin:14px 0 4px; }
+  .details h3:first-child { margin-top:0; }
+  .details p { color:var(--fg); font-size:.9rem; margin:0 0 6px; flex:none; }
+  .details ul, .details ol { margin:0 0 6px; padding-left:20px; color:var(--muted); }
+  .details li { margin-bottom:3px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Template Collection: First Batch</h1>
-  <p class="lead">Ten ready-to-duplicate apps. Each one is a starting point you can take, customize, and launch as your own. To get the details on any template, send me its code in a DM on Twitter.</p>
+  <h1>Template Collection: Batch 1</h1>
+  <p class="lead">Ten ready-to-duplicate apps. Each one is a starting point you can take, customize, and launch as your own. Each card shows its code — B1T1 means Batch 1, Template 1. Send the code in a DM on Twitter for the details.</p>
   <div class="grid" id="grid"></div>
-  <footer>Delivered as a full-code zip. Sold as-is.</footer>
+  <footer>Delivered as a full-code zip. Sold as-is. Commercial license: run it, customize it, publish a duplicate under your own name, or deliver it to your own customers.</footer>
 </main>
 <script>
 "use strict";
 // EDIT HERE: your Twitter/X handle (no @) and the ten templates.
+// BATCH: this is Batch 1. For the next batch of ten, change BATCH to 2 and the
+// codes become B2T1, B2T2, ... B2T10. For Batch 3, change it to 3, and so on.
 // Screenshots: put one image per template in a folder named "screenshots" next to this file,
 // named t1.jpg, t2.jpg ... t10.jpg (or set "image" on a template to use any other path).
-const HANDLE = ""; // e.g. "yourhandle"
+const HANDLE = "web3from2build";
+const BATCH = 1;
 const TEMPLATES = [
-  { name: "BAV Media Player", blurb: "NFT-gated audio and video player: one upload, endless copies, only token holders can play." },
-  { name: "Template Two", blurb: "Short description of what this app does." },
-  { name: "Template Three", blurb: "Short description of what this app does." },
+  {
+    name: "Online POS Demo",
+    blurb: "Single-page ordering system for a small food business: menu, checkout with copy-paste payment, admin panel, and a kitchen monitor. Two files, no backend, no build step.",
+    price: "$75 USDC",
+    license: "Commercial",
+    description: "A single-page online ordering system for a small food business. Customers browse a menu, add items to an order, and check out with a copy-paste payment flow (Cash App, Venmo, Zelle). An admin panel lets the owner add, edit, and delete menu items with photos, and changes persist across reloads. A kitchen monitor lists finished orders with a mark-complete button, and a separate kitchen display page polls for new orders every 2 seconds. Pure vanilla HTML, CSS, and JavaScript — two files, no framework, no build step, no backend, no keys, no paid service. Drop it on any static host and it runs. What it is not: not a full POS. There is no tax, tip, receipt, order history, quantities, or item removal, and payment is honor-system — nothing verifies the customer actually paid.",
+    includes: [
+      "index.html (179 lines) — ordering screen, checkout modal, admin panel, kitchen monitor.",
+      "admin-menu.html (35 lines) — standalone kitchen display page.",
+      "No images, no README, no license, no documentation."
+    ],
+    setup: [
+      "Change the page title and header (It is Breakfast Time | Full POS) to your own brand.",
+      "Replace the two default menu items (Egg Any Styles $10.50, French Toast $12.75) with your own menu.",
+      "Change the localStorage keys: menu_data and web3from2_orders.",
+      "Change the kitchen password (pizza123, hardcoded in index.html) and add a password to the Admin panel, which currently has none.",
+      "Replace the three payment links (Cash App, Venmo, Zelle homepages) with your own payment accounts, pre-filled with the order amount and order number.",
+      "Add food photos — products currently show grey placeholder boxes. Photos are stored as base64 data URLs in localStorage (about a 5 MB ceiling), so with many photos move images to files or a host.",
+      "Fix the stored cross-site scripting hole: product names are inserted directly into the page with no sanitization, so anyone with admin access can inject script that runs for every visitor.",
+      "Add a README, a license file, and (if it goes on Google Play) a privacy policy and terms.",
+      "Optional: add cart line items, quantities, remove-item, tax, tip, and a receipt — none of these exist.",
+      "Deploy the two files to your own static host."
+    ],
+    replaced: [
+      "Page title and header: It is Breakfast Time | Full POS.",
+      "Default menu items: Egg Any Styles $10.50, French Toast $12.75.",
+      "localStorage keys: menu_data, web3from2_orders (the second one contains the seller's handle, web3from2).",
+      "Kitchen password: pizza123 (hardcoded in plain text in index.html).",
+      "Payment links: cash.app, venmo.com, zellepay.com (generic homepages, no recipient or amount).",
+      "Order-number prefix: BRK- (random BRK-####).",
+      "Placeholder image boxes (grey) — replaced with real food photos.",
+      "Store Key: prompt text.",
+      "The seller's handle anywhere it appears in the code."
+    ],
+    defects: [
+      "Kitchen password hardcoded in plain text; Admin has no password at all.",
+      "Stored cross-site scripting via unsanitized product names.",
+      "Checkout modal cannot be cancelled (no close button, Escape and backdrop clicks do nothing).",
+      "Cart does not persist across reloads; no line items, quantities, or remove-item.",
+      "Orders live in localStorage only (same browser); no receipt, no tax, no tip.",
+      "Admin panel overflows the desktop viewport (delete buttons clipped off the right edge)."
+    ]
+  },
+  {
+    name: "TC Wallet Hub",
+    blurb: "Tokenized economy simulator in a phone-shaped wallet: ten sector tokens on a shared simulated market, bot traders, industry profit injections, tap-to-earn jobs, chat, and a leaderboard. Firebase backend.",
+    price: "$149 USDC",
+    license: "Commercial",
+    description: "A tokenized economy simulator in a phone-shaped wallet. Ten fictional sector tokens (aerospace, AI, infrastructure, automotive, security, DeFi, health, food retail, education, media) trade on a shared simulated market with constant-product pricing, so buys and sells move the price for everyone. Bot traders buy and sell around the clock, and an industry simulation injects a share of each sector's daily profit into liquidity, a staking pool, and a treasury on timed cycles. Players sign up with email and password, start with $1,000, and can send USDC to other players, receive by QR code, trade with a live terminal log, earn wages in a tap-to-earn career mode (10 jobs, levels, XP, and a red-button penalty), lock tokens in a liquidity vault, and chat and compete on a live leaderboard. Built on Firebase Auth and Firestore — no blockchain, no real money, no wallet connection. What it is not: not a real crypto wallet and not a finished teaching product. There is no lesson, tutorial, or explanation of the economy anywhere in the app — the teaching layer still has to be written. Nothing here touches a real chain.",
+    includes: [
+      "index.html (244 lines) — hub, auth modal, portfolio, token list.",
+      "trade.html (417 lines) — AMM trading terminal, bot engine, industry simulation, live log.",
+      "work.html (274 lines) — career mode tap-to-earn game.",
+      "social.html (240 lines) — real-time global chat and leaderboard.",
+      "liquidity.html (204 lines) — liquidity vault (token locking).",
+      "send.html (174 lines) — USDC transfers between players.",
+      "receive.html (105 lines) — QR code and address display.",
+      "No README, no license, no documentation, no Firestore security rules."
+    ],
+    setup: [
+      "Create your own Firebase project. Enable Authentication (email/password) and Firestore.",
+      "Replace the Firebase config in all 7 files — it currently points at the seller's live project (tc-sim-v12-final). Every buyer must do this, or all buyers share one backend.",
+      "Write Firestore security rules for the three collections (players, market_state, global_chat). The rules are not in the zip; they live in the Firebase console. Without them you must write your own access control from scratch.",
+      "Verify the market seeds on first load (the app auto-seeds the market document from the token specs) and check the reserves and treasury figures.",
+      "Rename all ten tokens and their industries. The current names borrow real people and brands (SafeElon, GPT Systems, DogeForce, Pepe Media) and include RugBank — trademark and impersonation risk, and RugBank evokes rug-pull scams. Replace with original names.",
+      "Replace the industry daily-profit figures (for example RugBank/Banking $98.63B per day) with your own numbers, or label them clearly as simulated — they are invented, not real data.",
+      "Fix the Vault: implement claimRewards() (the CLAIM YIELD button calls a function that does not exist), add an unlock path so locked tokens come back, and add a token picker (the Vault currently only locks SafeElon, hardcoded).",
+      "Decide on the trade fee: each token has a fee percentage (1–15%) shown in the UI but never deducted. Either apply it in the trade math or remove the display.",
+      "Add a logout button — signOut is imported but never wired to any UI.",
+      "Decide how chat handles identity: full email addresses are stored in Firestore (displayed masked). Either keep that or store display names only.",
+      "Rebrand: TC Wallet Hub, TC Trade — Institutional Terminal, TC Career Mode, TC Social — The Boardroom, TC Liquidity Vault, the gold/black theme, and the bot names (WHALE_ALPHA, BLACKROCK_AI, VANGUARD_BOT, Retail_Dave).",
+      "Decide the starting wallet amount (currently $1,000 per new account) and the job titles and wage formula.",
+      "Add a README, a license file, a privacy policy, and terms — none exist. The privacy policy is required before any Google Play listing.",
+      "Deploy the seven files to your own static host. The Firebase project is the only backend; there is nothing else to host."
+    ],
+    replaced: [
+      "Firebase config in all 7 files: apiKey, authDomain (tc-sim-v12-final.firebaseapp.com), projectId (tc-sim-v12-final), storageBucket, messagingSenderId, appId.",
+      "The Firebase project itself — the buyer creates their own; the seller's project and its data do not transfer.",
+      "Firestore security rules — written fresh by the buyer (not included).",
+      "Token names and ids: safeelon/SafeElon, gptsys/GPT Systems, baselayer/BaseLayer, moonmotors/MoonMotors, dogeforce/DogeForce, rugbank/RugBank, gigagym/GigaGym, wojakretail/Wojak Retail, trustme/TrustMe, pepemedia/Pepe Media.",
+      "Industry names and daily-profit figures (for example Banking $98.63B per day, Infrastructure $32.88B per day).",
+      "Bot names: WHALE_ALPHA, BLACKROCK_AI, VANGUARD_BOT, Retail_Dave.",
+      "Starting wallet: $1,000 per new account.",
+      "Job titles: Bank Manager, Site Foreman, Personal Trainer, Professor, Franchise Owner, Assembly Lead, Ad Executive, AI Trainer, Rocket Engineer, Security Officer.",
+      "Branding: TC Wallet Hub, TC Trade — Institutional Terminal, TC Career Mode, TC Social — The Boardroom, TC Liquidity Vault, TC Send, TC Receive, the gold/black theme.",
+      "QR code default data: tc-wallet-demo.",
+      "Terminal message: INITIALIZING $20T LIQUIDITY POOL...",
+      "The seller's handle and project name anywhere they appear."
+    ],
+    defects: [
+      "CLAIM YIELD button is dead (claimRewards() is never defined). Locked tokens are never returned and no yield is ever paid — locking is a one-way sink.",
+      "Vault only locks SafeElon (hardcoded token, no picker).",
+      "Trade fee percentages (1–15%) are displayed but never deducted.",
+      "No logout button.",
+      "No Firestore security rules in the zip; Firebase config points at the seller's live project in all 7 files.",
+      "Chat stores users' full email addresses in Firestore.",
+      "Industry profit figures are invented and unlabeled as simulated.",
+      "Meme and trademarked token names (SafeElon, DogeForce, Pepe Media, RugBank, TrustMe).",
+      "No privacy policy, terms, about page, README, or license.",
+      "The bot engine and industry simulation run in every connected client, so bot trade volume scales with the number of users online.",
+      "No teaching content anywhere — no lessons, tutorials, or explanations of the economy."
+    ]
+  },
+  {
+    name: "Silk Filter — 2-in-1",
+    blurb: "Both Silk Filter versions in one package: the gated portal with Google sign-in and credits, and the live audit engine — holder concentration, mint authority, bundle detection, hidden tax, and whale solvency, with a 0–100 safety score, a verdict, and a certificate. All seller keys stripped; the buyer provides their own API.",
+    price: "$99 USDC",
+    license: "Commercial",
+    description: "Both Silk Filter versions in one package. The gated portal (Google sign-in, credits, PayPal credit purchases) and the live audit engine (free Standard scan and a 0.001 SOL Pro scan — holder concentration, mint authority, bundle detection, hidden tax, whale solvency — with a 0–100 safety score, a SAFE / CAUTION / DANGER verdict, and a downloadable certificate), plus a companion Telegram bot. All seller keys and endpoints are stripped out: the buyer provides their own Solana RPC, Firebase project, PayPal client-id, treasury wallet, and Telegram bot token. The whale solvency check is fixed (it reads the owner's wallet, not the token account's rent), and Pro payments are verified on-chain. What it is not: credit unlocks are enforced in the browser, not the server, so anyone calling the back end directly can bypass payment — the README explains how to close that path. The mint authority check still fails open. No test suite, and no live end-to-end test has been run.",
+    includes: [
+      "index.html (499 lines) — unified portal: Google sign-in, credits badge, Standard/Pro tiers, scanner, report card, certificate download, forensic prompt copy.",
+      "backend/app.py (398 lines) — Flask audit engine: seven checks, 0–100 score, verdict, on-chain payment verification, /audit_free, /audit_pro, /config, /health.",
+      "backend/config.py (39 lines) — server config from env.",
+      "backend/requirements.txt (5 lines) — flask, flask-cors, requests, gunicorn.",
+      "bot/telegram_bot.py (107 lines) — companion Telegram bot (DexScreener market data).",
+      "bot/requirements.txt — aiogram.",
+      "config.js (40 lines) — front-end config (back-end URL, Firebase, PayPal).",
+      ".env.example (25 lines) — server config template (RPC, treasury, Pro price, bot token).",
+      "how-to-use.html (78 lines) — operating manual.",
+      "README.md (124 lines) — what it is, setup, what the buyer must provide, known defects.",
+      "LICENSE.md — notes the Commercial license.",
+      ".gitignore — standard Python gitignore."
+    ],
+    setup: [
+      "Copy .env.example to .env and fill in your own values: SOLANA_RPC_URL (your own Solana RPC — QuickNode, Helius, Triton, or the public endpoint), TREASURY_WALLET (your own Solana wallet — Pro payments go there), PRO_PRICE_SOL (default 0.001), TELEGRAM_BOT_TOKEN (from @BotFather, only for the bot).",
+      "Fill in config.js: backendUrl (your back-end service), your Firebase project (apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId), and your PayPal client-id (only for credit purchases).",
+      "Deploy the Flask back end (Render or any Python host) with gunicorn.",
+      "Create your own Firebase project. Enable Authentication (Google sign-in) and Firestore. Write Firestore security rules for the users collection — they are not in the package.",
+      "Get your own PayPal client-id (developer.paypal.com) for credit purchases.",
+      "Get your own Telegram bot token from @BotFather for the companion bot.",
+      "Decide on the credit unlock path: it is enforced in the browser, so anyone calling /audit_pro directly with {credit: true} bypasses payment. Set CREDIT_UNLOCK_ENABLED=false to close it server-side, or add a Firebase service account for proper server verification (a buyer step — see the README).",
+      "Fix the mint authority check to fail closed if you want it strict: a lookup error currently returns SAFE.",
+      "Add a privacy policy and terms — none exist. The privacy policy is required before any Google Play listing.",
+      "Deploy the front end to your own static host; the back end and the bot run separately."
+    ],
+    replaced: [
+      "Solana RPC URL and key — the buyer provides their own (SOLANA_RPC_URL in .env). The seller's endpoint is not in the package.",
+      "Treasury wallet — the buyer provides their own (TREASURY_WALLET in .env). The seller's wallet is not in the package.",
+      "Firebase config — the buyer provides their own project (config.js).",
+      "PayPal client-id — the buyer provides their own (config.js).",
+      "Back-end URL — the buyer provides their own service (backendUrl in config.js).",
+      "Telegram bot token — the buyer provides their own (TELEGRAM_BOT_TOKEN in .env).",
+      "Branding: SILK FILTER, the gold/slate theme, the LIVE badge.",
+      "The seller's handle and project name anywhere they appear."
+    ],
+    defects: [
+      "Credit unlocks are enforced in the browser, not the server — anyone calling /audit_pro directly with {credit: true} bypasses payment. Close it with CREDIT_UNLOCK_ENABLED=false or a Firebase service account.",
+      "Mint authority check fails open: a lookup error returns SAFE.",
+      "No test suite; no live end-to-end test has been run (the smoke test used placeholder env and a dead RPC).",
+      "The payment-verification logic is untested against a live transaction.",
+      "CORS is open to all origins.",
+      "No privacy policy or terms; Firebase security rules are not included.",
+      "The bundle detector can false-positive on legitimate equal distributions (e.g., airdrops of equal amounts).",
+      "The tax check is a rough heuristic (counts TransferFee in 5 recent transaction logs)."
+    ]
+  },
   { name: "Template Four", blurb: "Short description of what this app does." },
   { name: "Template Five", blurb: "Short description of what this app does." },
   { name: "Template Six", blurb: "Short description of what this app does." },
@@ -48,18 +214,54 @@ const TEMPLATES = [
   { name: "Template Ten", blurb: "Short description of what this app does." }
 ];
 const grid = document.getElementById("grid");
+function addSection(panel, title, items, ordered) {
+  if (!items || !items.length) return;
+  const h = document.createElement("h3"); h.textContent = title; panel.appendChild(h);
+  const list = document.createElement(ordered ? "ol" : "ul");
+  items.forEach(function (text) {
+    const li = document.createElement("li"); li.textContent = text; list.appendChild(li);
+  });
+  panel.appendChild(list);
+}
 TEMPLATES.forEach((t, i) => {
-  const code = "T" + (i + 1), el = document.createElement("div");
+  const code = "B" + BATCH + "T" + (i + 1), el = document.createElement("div");
   el.className = "card";
   el.innerHTML = '<div class="shot"></div><span class="tag"></span><h2></h2><p></p><div class="dm"></div>';
   const shot = el.querySelector(".shot"), img = new Image();
   img.src = t.image || "screenshots/t" + (i + 1) + ".jpg"; img.alt = "Screenshot of " + t.name; img.loading = "lazy";
   img.onerror = () => { shot.textContent = "Add screenshot: " + (t.image || "screenshots/t" + (i + 1) + ".jpg"); };
   shot.appendChild(img);
-  el.querySelector(".tag").textContent = "Template " + (i + 1);
+  el.querySelector(".tag").textContent = code;
   el.querySelector("h2").textContent = t.name;
   el.querySelector("p").textContent = t.blurb;
   const dm = el.querySelector(".dm");
+  if (t.price) {
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = t.price + " ";
+    const lic = document.createElement("span");
+    lic.textContent = "· " + (t.license || "Commercial") + " license";
+    price.appendChild(lic);
+    el.insertBefore(price, dm);
+  }
+  if (t.description) {
+    const btn = document.createElement("button");
+    btn.className = "details-btn"; btn.type = "button"; btn.textContent = "Details";
+    const panel = document.createElement("div");
+    panel.className = "details";
+    const intro = document.createElement("h3"); intro.textContent = "What it is"; panel.appendChild(intro);
+    const desc = document.createElement("p"); desc.textContent = t.description; panel.appendChild(desc);
+    addSection(panel, "What you get", t.includes, false);
+    addSection(panel, "Reconfiguration steps", t.setup, true);
+    addSection(panel, "Everything that will be replaced", t.replaced, false);
+    addSection(panel, "Known defects — fix or disclose", t.defects, false);
+    btn.addEventListener("click", function () {
+      const open = panel.classList.toggle("open");
+      btn.textContent = open ? "Hide details" : "Details";
+    });
+    el.insertBefore(btn, dm);
+    el.insertBefore(panel, dm);
+  }
   dm.append("DM me “");
   const b = document.createElement("b"); b.textContent = code; dm.append(b);
   dm.append("” on Twitter for the info");

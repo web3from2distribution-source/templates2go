@@ -30,18 +30,27 @@
   .details p { color:var(--fg); font-size:.9rem; margin:0 0 6px; flex:none; }
   .details ul, .details ol { margin:0 0 6px; padding-left:20px; color:var(--muted); }
   .details li { margin-bottom:3px; }
+  .site-template { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:28px; }
+  .site-template h2 { font-size:1.2rem; margin:0 0 8px; }
+  .site-template p { color:var(--muted); margin:0 0 14px; max-width:60ch; }
+  .site-btn { display:inline-block; border:1px solid var(--accent); color:var(--accent); border-radius:8px; padding:10px 18px; font:600 .95rem system-ui,sans-serif; text-decoration:none; }
 </style>
 </head>
 <body>
 <main>
   <h1>Template Collection: Batch 1</h1>
-  <p class="lead">Ten ready-to-duplicate apps. Each one is a starting point you can take, customize, and launch as your own. Each card shows its code — B1T1 means Batch 1, Template 1. Send the code in a DM on Twitter for the details.</p>
+  <p class="lead">Eight ready-to-duplicate apps — plus a free mystery gift for our Twitter community members. Each one is a starting point you can take, customize, and launch as your own. Each card shows its code — B1T1 means Batch 1, Template 1. Send the code in a DM on Twitter for the details.</p>
   <div class="grid" id="grid"></div>
+  <section class="site-template">
+    <h2>The DBPrecept Clearing House site — as a template</h2>
+    <p>The Clearing House site itself is a template, hosted publicly on GitHub. Eleven pages: the Standard, the seven Kickstart permits, the catalog, Engagements, the Academy, Bolted Audio, the JPAUS Network, white paper v2.2, and the Verification section. Copy it, study it, make it your own. Free — public on GitHub.</p>
+    <a class="site-btn" href="https://web3from2distribution-source.github.io/OfficeOfArshadKhalilRedd-OperationsCore/" target="_blank" rel="noopener">View the template</a>
+  </section>
   <footer>Delivered as a full-code zip. Sold as-is. Commercial license: run it, customize it, publish a duplicate under your own name, or deliver it to your own customers.</footer>
 </main>
 <script>
 "use strict";
-// EDIT HERE: your Twitter/X handle (no @) and the ten templates.
+// EDIT HERE: your Twitter/X handle (no @) and the templates.
 // BATCH: this is Batch 1. For the next batch of ten, change BATCH to 2 and the
 // codes become B2T1, B2T2, ... B2T10. For Batch 3, change it to 3, and so on.
 // Screenshots: put one image per template in a folder named "screenshots" next to this file,
@@ -54,6 +63,7 @@ const TEMPLATES = [
     blurb: "Single-page ordering system for a small food business: menu, checkout with copy-paste payment, admin panel, and a kitchen monitor. Two files, no backend, no build step.",
     price: "$75 USDC",
     license: "Commercial",
+    grades: "3, 2, 2, 4, 2, 4, 3 — working functionality, design and polish, completeness, setup effort, uniqueness, market demand, readiness to repackage as a mobile app (each out of 5).",
     description: "A single-page online ordering system for a small food business. Customers browse a menu, add items to an order, and check out with a copy-paste payment flow (Cash App, Venmo, Zelle). An admin panel lets the owner add, edit, and delete menu items with photos, and changes persist across reloads. A kitchen monitor lists finished orders with a mark-complete button, and a separate kitchen display page polls for new orders every 2 seconds. Pure vanilla HTML, CSS, and JavaScript — two files, no framework, no build step, no backend, no keys, no paid service. Drop it on any static host and it runs. What it is not: not a full POS. There is no tax, tip, receipt, order history, quantities, or item removal, and payment is honor-system — nothing verifies the customer actually paid.",
     includes: [
       "index.html (179 lines) — ordering screen, checkout modal, admin panel, kitchen monitor.",
@@ -97,6 +107,7 @@ const TEMPLATES = [
     blurb: "Tokenized economy simulator in a phone-shaped wallet: ten sector tokens on a shared simulated market, bot traders, industry profit injections, tap-to-earn jobs, chat, and a leaderboard. Firebase backend.",
     price: "$149 USDC",
     license: "Commercial",
+    grades: "3, 3, 3, 2, 4, 3, 2 — working functionality, design and polish, completeness, setup effort, uniqueness, market demand, readiness to repackage as a mobile app (each out of 5).",
     description: "A tokenized economy simulator in a phone-shaped wallet. Ten fictional sector tokens (aerospace, AI, infrastructure, automotive, security, DeFi, health, food retail, education, media) trade on a shared simulated market with constant-product pricing, so buys and sells move the price for everyone. Bot traders buy and sell around the clock, and an industry simulation injects a share of each sector's daily profit into liquidity, a staking pool, and a treasury on timed cycles. Players sign up with email and password, start with $1,000, and can send USDC to other players, receive by QR code, trade with a live terminal log, earn wages in a tap-to-earn career mode (10 jobs, levels, XP, and a red-button penalty), lock tokens in a liquidity vault, and chat and compete on a live leaderboard. Built on Firebase Auth and Firestore — no blockchain, no real money, no wallet connection. What it is not: not a real crypto wallet and not a finished teaching product. There is no lesson, tutorial, or explanation of the economy anywhere in the app — the teaching layer still has to be written. Nothing here touches a real chain.",
     includes: [
       "index.html (244 lines) — hub, auth modal, portfolio, token list.",
@@ -157,6 +168,7 @@ const TEMPLATES = [
     blurb: "Both Silk Filter versions in one package: the gated portal with Google sign-in and credits, and the live audit engine — holder concentration, mint authority, bundle detection, hidden tax, and whale solvency, with a 0–100 safety score, a verdict, and a certificate. All seller keys stripped; the buyer provides their own API.",
     price: "$99 USDC",
     license: "Commercial",
+    grades: "3, 3, 3, 2, 4, 3, 2 — working functionality, design and polish, completeness, setup effort, uniqueness, market demand, readiness to repackage as a mobile app (each out of 5).",
     description: "Both Silk Filter versions in one package. The gated portal (Google sign-in, credits, PayPal credit purchases) and the live audit engine (free Standard scan and a 0.001 SOL Pro scan — holder concentration, mint authority, bundle detection, hidden tax, whale solvency — with a 0–100 safety score, a SAFE / CAUTION / DANGER verdict, and a downloadable certificate), plus a companion Telegram bot. All seller keys and endpoints are stripped out: the buyer provides their own Solana RPC, Firebase project, PayPal client-id, treasury wallet, and Telegram bot token. The whale solvency check is fixed (it reads the owner's wallet, not the token account's rent), and Pro payments are verified on-chain. What it is not: credit unlocks are enforced in the browser, not the server, so anyone calling the back end directly can bypass payment — the README explains how to close that path. The mint authority check still fails open. No test suite, and no live end-to-end test has been run.",
     includes: [
       "index.html (499 lines) — unified portal: Google sign-in, credits badge, Standard/Pro tiers, scanner, report card, certificate download, forensic prompt copy.",
@@ -210,6 +222,7 @@ const TEMPLATES = [
     blurb: "Both Event Slicer versions in one package: the free demo (TicketKutter) and the full live version — create events, mint 100 QR tickets, sell through PayPal, and scan tickets at the door. One config file, two modes. All seller keys stripped; the buyer provides their own Firebase and PayPal.",
     price: "$99 USDC",
     license: "Commercial",
+    grades: "3, 3, 3, 2, 4, 4, 2 — working functionality, design and polish, completeness, setup effort, uniqueness, market demand, readiness to repackage as a mobile app (each out of 5).",
     description: "Both Event Slicer versions in one package. A complete event ticketing system: a manager creates an event and mints 100 QR tickets, buyers purchase through PayPal (or instantly, in demo mode), each ticket is a QR code saved on the buyer's device, and a camera scan terminal at the door marks tickets used. Two modes in one config file — live (creating an event charges a $5.00 minting fee through PayPal; ticket sales go to the manager's own PayPal) and demo (events are free to create; tickets are instant with no payment). All seller keys are stripped out: the buyer provides their own Firebase project and PayPal client-id. What it is not: no email is ever sent (the buyer is told the ticket is saved on their device instead); two simultaneous buyers could get the same ticket (the whole ticket list is rewritten on each sale); ticket codes are short random strings, not cryptographic; no security rules and no test suite are included.",
     includes: [
       "index.html (202 lines) — login / sign-up, choice menu (demo / live branding).",
@@ -253,12 +266,164 @@ const TEMPLATES = [
       "No privacy policy or terms."
     ]
   },
-  { name: "Template Five", blurb: "Short description of what this app does." },
-  { name: "Template Six", blurb: "Short description of what this app does." },
-  { name: "Template Seven", blurb: "Short description of what this app does." },
-  { name: "Template Eight", blurb: "Short description of what this app does." },
-  { name: "Template Nine", blurb: "Short description of what this app does." },
-  { name: "Template Ten", blurb: "Short description of what this app does." }
+  {
+    name: "Web3 Fundamentals Self-Assessment Quiz",
+    blurb: "A single-file quiz on core Web3 concepts — fungible vs non-fungible tokens, gas fees, seed phrases, smart contracts, and DAOs. Five questions, instant scoring, and a campaign manager. No back end, no config, no keys.",
+    price: "Free",
+    license: "Commercial",
+    grades: "3, 2, 2, 4, 2, 3, 3 — working functionality, design and polish, completeness, setup effort, uniqueness, market demand, readiness to repackage as a mobile app (each out of 5).",
+    description: "A single-file self-assessment quiz on core Web3 concepts. Five multiple-choice questions: fungible vs non-fungible tokens, gas fees, seed phrases, smart contracts, and DAOs. The visitor answers, submits, and gets a score out of 5, with per-question correct/incorrect feedback and the correct answer revealed. An Ask Gemini button opens gemini.google.com, and a Campaign Management section lets the owner save named campaigns. What it is not: only 5 questions, and the answers sit in plain JavaScript where anyone can read them in the page source — fine for a self-assessment, not for a graded test. Campaigns are stored in memory only and vanish on refresh. There is no persistence, no results export, no question editor, and no back end.",
+    includes: [
+      "index.html (17,962 bytes) — the whole quiz: 5 questions, scoring, feedback, Ask Gemini button, campaign manager.",
+      "README.md — what it is, setup, how to change the questions, known defects."
+    ],
+    setup: [
+      "Open index.html in any browser, or drop the file on any static host. There is no back end, no config file, no key, and nothing to install.",
+      "To rebrand it, change the title, the heading, and the intro text at the top of the file.",
+      "To change the questions, edit the question blocks in the HTML and the matching entries in the answers object and getCorrectAnswerText() in the script.",
+      "To change the Ask Gemini button, edit its URL.",
+      "To remove the Campaign Management section, delete the campaign-management div and the campaign functions in the script.",
+      "Add a privacy policy and terms — none exist. The privacy policy is required before any Google Play listing.",
+      "If you want a mobile app, wrap the page (Capacitor or a trusted web activity) — there is no PWA manifest and no native app in the package."
+    ],
+    replaced: [
+      "Branding: Web3 Fundamentals Self-Assessment Quiz, the blue/grey theme, the Web3from2 / free educational videos references.",
+      "The questions and answers — they are the seller's content; write your own or keep them.",
+      "The Ask Gemini button URL, if you want a different AI link."
+    ],
+    defects: [
+      "Only 5 questions. There is no question editor — questions are hardcoded in the HTML and the answers are hardcoded in the script.",
+      "The answers are in plain JavaScript, so anyone can read them in the page source. Fine for a self-assessment, not for a graded test.",
+      "Campaigns are stored in memory only. Refresh the page and they are gone. There is no persistence (no localStorage, no database).",
+      "No results export or sharing — the score is shown on the page and nowhere else.",
+      "No README, license, or test suite was in the original package (a README was added for the sale).",
+      "The design is plain (Arial, blue/grey). No images, no animations.",
+      "No privacy policy or terms."
+    ]
+  },
+  {
+    name: "Web2 Business Audit Checklist",
+    blurb: "A single-file checklist that helps a business map its Web2 assets before moving to Web3 — website, social media, email lists, CRM, payments, loyalty, content, support, analytics, KPIs. Check items off, email the results. No back end, no config, no keys.",
+    price: "Free",
+    license: "Commercial",
+    grades: "3, 3, 2, 4, 2, 3, 3 — working functionality, design and polish, completeness, setup effort, uniqueness, market demand, readiness to repackage as a mobile app (each out of 5).",
+    description: "A single-file checklist that helps a business map its current Web2 assets before transitioning to Web3. Ten items: website pages, social media, email lists, CRM data, payment gateways, loyalty programs, content types, customer support, analytics tools, and KPIs. The visitor clicks Start Your Audit, checks items off (checked items strike through), and can clear the audit or email the results — Email Results opens the visitor's email client with the completed and pending items pre-filled. An Ask Gemini button opens gemini.google.com, and an info box points at Web3from2.com's templates. What it is not: everything is stored in memory only and is lost on refresh — the page warns the visitor about this. Email Results does not send an email; it opens a mailto: link and relies on the visitor having an email client. Only 10 fixed items, no item editor, no back end.",
+    includes: [
+      "index.html (16,013 bytes) — the whole checklist: 10 items, check/uncheck, clear, email results, Ask Gemini button.",
+      "README.md — what it is, setup, how to change the items, known defects."
+    ],
+    setup: [
+      "Open index.html in any browser, or drop the file on any static host. There is no back end, no config file, no key, and nothing to install.",
+      "To rebrand it, change the title, the heading, the intro text, and the 'Generated by Web3from2.com's Audit Checklist.' line in the email body.",
+      "To change the checklist items, edit the checklistItems array in the script. Each item is an id plus a text label.",
+      "To change the Ask Gemini button, edit its URL.",
+      "To remove the Web3from2.com references, edit the info box and the email body text.",
+      "Add a privacy policy and terms — none exist. The privacy policy is required before any Google Play listing.",
+      "If you want a mobile app, wrap the page (Capacitor or a trusted web activity) — there is no PWA manifest and no native app in the package."
+    ],
+    replaced: [
+      "Branding: Web2 Business Audit Checklist, the blue/green theme, the Web3from2.com references in the info box and the email body.",
+      "The checklist items — they are the seller's content; write your own or keep them.",
+      "The Ask Gemini button URL, if you want a different AI link."
+    ],
+    defects: [
+      "In-memory storage only. Refresh the page or close the tab and every selection is lost. The page warns the visitor about this. There is no persistence (no localStorage, no database).",
+      "Email Results does not send an email — it opens a mailto: link and relies on the visitor having an email client. On a device with no email client configured, nothing happens.",
+      "Only 10 fixed items. There is no item editor — items are hardcoded in the checklistItems array.",
+      "The CSS declares font-family: 'Inter' but never loads the Inter font, so it falls back to the browser's default sans-serif.",
+      "No README, license, or test suite was in the original package (a README was added for the sale).",
+      "No privacy policy or terms."
+    ]
+  },
+  {
+    name: "Web 2.5 Kiosk",
+    blurb: "A single-file self-ordering kiosk for a food business — a customer menu and cart, plus a full admin dashboard with order tracking. Eleven languages, a MetaMask connect button, and shareable product links. No back end, no config, no keys.",
+    price: "$99 USDC",
+    license: "Commercial",
+    grades: "3, 3, 2, 4, 4, 3, 2 — working functionality, design and polish, completeness, setup effort, uniqueness, market demand, readiness to repackage as a mobile app (each out of 5).",
+    description: "A single-file self-ordering kiosk for a food business. The customer browses a menu, builds a cart with line items and quantities, and places an order — then gets a transaction number and pays through one of the permanent payment buttons. The admin manages everything from a dashboard: store text, menu items, shareable product links, payment providers, the admin PIN, and a three-column order board (Pending Payments / Orders In Progress / Completed-Delivered). Eleven languages, a MetaMask connect button, and a retro board-game design. What it is not: there is no real payment processing — the buyer copies a payment link and pays outside the app, and the admin marks orders paid by hand. Everything lives in the browser's localStorage, so the admin and the customer must use the same browser on the same device to see the same menu and orders. The menu starts empty — the admin has to add items. No kitchen display, no notifications, no tax or tip.",
+    includes: [
+      "index.html (93,342 bytes) — the whole kiosk: customer menu and cart, order flow, admin dashboard, 11-language i18n, MetaMask connect, shareable product links.",
+      "README.md — what it is, setup, the admin PIN, how to add items and providers, known defects."
+    ],
+    setup: [
+      "Open index.html in any browser, or drop the file on any static host. There is no back end, no config file, no key, and nothing to install. It needs internet access for the Tailwind and Font Awesome CDNs.",
+      "Change the admin PIN first: log in to the admin dashboard with the PIN in the README, open Admin PIN Management, and set a new 15-digit PIN. The original PIN is in the source code — anyone who reads the file can see it.",
+      "The menu starts empty. Log in as admin and add your items (name, price, description, image URL) in Menu Management.",
+      "Add your payment providers (name + payment link) in Payment Provider Management. The customer page shows one button per provider; tapping it copies the link — it does not open a checkout.",
+      "To rebrand it, change the store title, tagline, and menu title in the admin dashboard, and the footer text (\"© 2025 The Food Spot\") in the file.",
+      "To change the languages, edit the translations object in the script.",
+      "Add a privacy policy and terms — none exist. The privacy policy is required before any Google Play listing.",
+      "If you want a mobile app, wrap the page (Capacitor or a trusted web activity) — there is no PWA manifest and no native app in the package. Note the MetaMask button only works in a browser with the extension installed, not in a wrapped WebView."
+    ],
+    replaced: [
+      "Branding: Web 2.5 Kiosk, the retro board-game theme (Courier New, dark slate, board green, teal), the \"The Food Spot\" footer, the \"My Web 2.5 Kiosk\" / \"Decentralized E-commerce!\" titles.",
+      "The admin PIN — it is hardcoded in the source; change it on first use.",
+      "The menu items and payment providers — they are the seller's content (the menu starts empty); add your own.",
+      "The MetaMask button, if you do not want a crypto angle."
+    ],
+    defects: [
+      "The admin PIN is hardcoded in plain text in the source. Anyone who views the page source can read it. Change it on first use, and know that the original stays in the file.",
+      "Everything is stored in the browser's localStorage (menu, providers, orders, PIN, language). There is no back end and no database. The admin and the customer must use the same browser on the same device to see the same menu and orders — if a customer orders on one device and the admin checks on another, the admin sees nothing.",
+      "No real payment processing. The \"payment\" flow is: the buyer copies a payment link from a button and pays outside the app. There is no confirmation that a payment happened — the admin marks orders paid by moving them between the status columns by hand.",
+      "No default menu items. The kiosk shows \"No menu items available\" until the admin adds some.",
+      "No kitchen display, no email or SMS notification, no tax or tip, no order history beyond what is in localStorage, no refund flow.",
+      "The transaction number is Date.now() — a timestamp, not a secure or unique order code. Two orders in the same millisecond would collide.",
+      "A dead code reference: the script declares itemProvidersCheckboxContainer for an element id that does not exist in the page. It is never used, so it causes no error, but it is dead code.",
+      "Product names, descriptions, and provider names are inserted into the page with innerHTML without escaping — a stored-XSS pattern if an admin pastes hostile content into a menu item or provider name.",
+      "No README, license, or test suite was in the original package (a README was added for the sale).",
+      "No privacy policy or terms."
+    ]
+  },
+  {
+    name: "JUSD Business Portal",
+    blurb: "A 10-tab web3 front-end for the JPAUS Ecosystem on Polygon — a 1:1 USDC vault, hub registration, link suite, on-chain document/media vault, AI tokenomics assistant, utility billing, asset wrapper, and segregated app registry. Vanilla JS with ethers.js v6. No back end, no build step.",
+    price: "$99 USDC",
+    license: "Commercial",
+    grades: "3, 3, 2, 3, 4, 3, 2 — working functionality, design and polish, completeness, setup effort, uniqueness, market demand, readiness to repackage as a mobile app (each out of 5).",
+    description: "A 10-tab web3 front-end for the JPAUS Ecosystem on Polygon. Wallet Overview (connect MetaMask, Polygon only, jPAUSD balance, import token to MetaMask). 1:1 USDC Vault (approve USDC, deposit to mint jPAUSD 1:1, redeem). Hub Registration (1 jPAUSD profile activation fee; an active profile unlocks the Link Suite and Document Vault). Profile Explorer (search any wallet's listings, shareable profile link). Link Suite (publish listings for 0.10 jPAUSD, remove for 0.10). Document Vault (record documents, audio, or video on-chain for $0.01 jPAUSD, erase for $0.01, buy access at the creator's price, Pinata IPFS upload with your own JWT). AI Tokenomic Assistant (paste your own OpenAI key, get a JSON parameter structure back — max supply 1,000,000,000, fee split 5%). AI Utility Billing ($0.30 jPAUSD per 1,000,000 credits). InPlace Wrapper (wrap sub-tokens, utility grades Class S/A/B/C). Segregated Apps (register and purchase apps, paid only in the token the app was minted with). What it is not: three of the seven contract addresses are zero-padded placeholders (billing engine, wrapper, segregation registry) — those three tabs cannot work until the buyer deploys those contracts and puts the real addresses in app.js. The two crest images are missing from the package, so the header crest is broken as shipped. No back end, no tests, no privacy policy or terms.",
+    includes: [
+      "index.html (21,596 bytes) — the 10-tab portal: wallet, vault, hub, explorer, link suite, document vault, AI assistant, billing, wrapper, segregated apps, activity log.",
+      "app.js (28,106 bytes) — all the ethers.js v6 logic: contract addresses, ABIs, wallet connect, vault/hub/media handlers, AI assistant (BYO OpenAI key), Pinata upload, billing, wrapper, apps.",
+      "style.css (7,030 bytes) — sovereign dark palette, gold/bronze gradient, Cinzel + Inter + JetBrains Mono.",
+      "README.md — what it is, setup, the three placeholder addresses to replace, the two missing images, known defects."
+    ],
+    setup: [
+      "Drop the three files (index.html, app.js, style.css) on any static host, or open index.html in a browser with MetaMask installed. There is no back end, no config file, and nothing to install.",
+      "Replace the three placeholder contract addresses in app.js before use: the billing engine (0xFef9b67f0000...), wrapper (0xa14aFf4D0000...), and segregation registry (0xBB849C510000...) are zero-padded placeholders and do not point at real contracts — the AI Utility Billing, InPlace Wrapper, and Segregated Apps tabs will fail until you put real deployed contract addresses there.",
+      "The other four addresses are real Polygon mainnet addresses (native USDC, the JUSD vault, the hub, and the media registry). If you run your own ecosystem, replace them with your own contracts' addresses.",
+      "Add the two missing images: jpaus-token.png (the token crest) and Gemini_Generated_Image_.png (the fallback). Neither ships in this package — the header crest is broken as shipped.",
+      "The OpenAI key and the Pinata JWT are entered by the user at runtime (BYO). Nothing is embedded in the files. The OpenAI key is held in the page's memory only and must be re-entered after a refresh.",
+      "To rebrand it, change the title, the motto banner (\"NUMERI NON NEGOTIANTUR\"), the gold/bronze palette in style.css, and the token name/symbol in app.js.",
+      "Add a privacy policy and terms — none exist. The privacy policy is required before any Google Play listing.",
+      "If you want a mobile app, wrap the pages (Capacitor or a trusted web activity) — there is no PWA manifest and no native app in the package. Note the app requires MetaMask (window.ethereum), which does not work in a plain WebView."
+    ],
+    replaced: [
+      "Branding: JPAUS Ecosystem, the motto banner, the gold/bronze palette, the token crest, the token name/symbol (jPAUSD).",
+      "The three placeholder contract addresses — they must be replaced with real deployed contracts before the billing, wrapper, and apps tabs work.",
+      "The four real contract addresses, if you run your own ecosystem instead of JPAUS.",
+      "The two missing crest images — add your own.",
+      "The OpenAI key and Pinata JWT are BYO — the buyer provides their own at runtime; nothing to replace in the files."
+    ],
+    defects: [
+      "Three of the seven contract addresses are placeholders (billing engine 0xFef9b67f0000..., wrapper 0xa14aFf4D0000..., segregation registry 0xBB849C510000...). The AI Utility Billing, InPlace Wrapper, and Segregated Apps tabs cannot work until the buyer deploys those contracts and puts the real addresses in app.js.",
+      "The two crest images are missing from the package (jpaus-token.png and Gemini_Generated_Image_.png). The header crest is broken as shipped.",
+      "No README, license, or test suite was in the original package (a README was added for the sale).",
+      "No privacy policy or terms.",
+      "The OpenAI key is typed into the page and sent directly from the user's browser to OpenAI. It is not saved, but anyone with access to the browser while the page is open can read it from the page's memory.",
+      "The Pinata JWT is typed into the page the same way. It is not saved.",
+      "The media feed loads every record one by one (a separate chain call per record), so a large feed will be slow.",
+      "The listing and media feeds insert record titles and URLs into the page with innerHTML without escaping — a stored-XSS pattern if a creator publishes a hostile title or URL on-chain.",
+      "The \"1:1 USDC = 1 jPAUSD\" claim depends on the vault contract's behavior, not on this front-end — the front-end does not verify the peg.",
+      "No gas estimation is shown before a transaction is sent.",
+      "The container is capped at 680px wide, so the portal looks narrow on a desktop screen."
+    ]
+  },
+  {
+    name: "Mystery Gift",
+    blurb: "A free mystery gift for our Twitter community members. Join the community on Twitter and claim it by DM — what's inside stays a surprise until you claim it.",
+    price: "Free"
+  }
 ];
 const grid = document.getElementById("grid");
 function addSection(panel, title, items, ordered) {
@@ -285,10 +450,13 @@ TEMPLATES.forEach((t, i) => {
   if (t.price) {
     const price = document.createElement("div");
     price.className = "price";
-    price.textContent = t.price + " ";
-    const lic = document.createElement("span");
-    lic.textContent = "· " + (t.license || "Commercial") + " license";
-    price.appendChild(lic);
+    price.textContent = t.price;
+    if (t.price !== "Free") {
+      price.textContent += " ";
+      const lic = document.createElement("span");
+      lic.textContent = "· " + (t.license || "Commercial") + " license";
+      price.appendChild(lic);
+    }
     el.insertBefore(price, dm);
   }
   if (t.description) {
@@ -298,6 +466,10 @@ TEMPLATES.forEach((t, i) => {
     panel.className = "details";
     const intro = document.createElement("h3"); intro.textContent = "What it is"; panel.appendChild(intro);
     const desc = document.createElement("p"); desc.textContent = t.description; panel.appendChild(desc);
+    if (t.grades) {
+      const gh = document.createElement("h3"); gh.textContent = "Grade"; panel.appendChild(gh);
+      const gp = document.createElement("p"); gp.textContent = t.grades; panel.appendChild(gp);
+    }
     addSection(panel, "What you get", t.includes, false);
     addSection(panel, "Reconfiguration steps", t.setup, true);
     addSection(panel, "Everything that will be replaced", t.replaced, false);
